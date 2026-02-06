@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кибербезопасность: Виды атак и методы защиты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #0d3b66;
+            --secondary: #1d6f93;
+            --accent: #f95738;
+            --light: #f4f7fa;
+            --dark: #2e2e2e;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(13, 59, 102, 0.3);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav li {
+            margin-left: 1.5rem;
+        }
+        nav a {
+            display: block;
+            padding: 1.2rem 0;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        main {
+            padding: 3rem 0;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid rgba(13, 59, 102, 0.1);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+            display: flex;
+            align-items: center;
+        }
+        h3 i {
+            margin-right: 10px;
+        }
+        .intro {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--accent);
+        }
+        .intro p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .statistics {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0 3rem;
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            min-width: 200px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-text {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        .attack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .attack-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .attack-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        .attack-header {
+            padding: 1.5rem;
+            color: white;
+        }
+        .attack-header.phishing {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+        }
+        .attack-header.malware {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+        .attack-header.ddos {
+            background: linear-gradient(135deg, #ffd166, #ffb347);
+        }
+        .attack-header.social {
+            background: linear-gradient(135deg, #9d65c9, #7b4cbb);
+        }
+        .attack-header.sql {
+            background: linear-gradient(135deg, #06d6a0, #05a87c);
+        }
+        .attack-header.ransomware {
+            background: linear-gradient(135deg, #ef476f, #d43d63);
+        }
+        .attack-body {
+            padding: 1.5rem;
+        }
+        .protection-list {
+            list-style-type: none;
+            margin-top: 1rem;
+        }
+        .protection-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .protection-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        .tip-box {
+            background-color: #e8f4fc;
+            border-left: 5px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+        .tip-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .tip-box h4 i {
+            margin-right: 10px;
+        }
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #e04a2d;
+            transform: translateY(-3px);
+        }
+        .icon {
+            font-style: normal;
+            margin-right: 8px;
+        }
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav li {
+                margin: 0 0.5rem;
+            }
+            nav a {
+                padding: 0.8rem 0;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .attack-grid {
+                grid-template-columns: 1fr;
+            }
+            .statistics {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stat-card {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 1rem;
+            }
+        }
+        .icon-shield:before { content: "🛡️"; }
+        .icon-lock:before { content: "🔒"; }
+        .icon-warning:before { content: "⚠️"; }
+        .icon-check:before { content: "✅"; }
+        .icon-update:before { content: "🔄"; }
+        .icon-email:before { content: "📧"; }
+        .icon-network:before { content: "🌐"; }
+        .icon-phishing:before { content: "🎣"; }
+        .icon-malware:before { content: "🦠"; }
+        .icon-ddos:before { content: "⚡"; }
+        .icon-social:before { content: "👥"; }
+        .icon-sql:before { content: "💾"; }
+        .icon-ransom:before { content: "💰"; }
+        .icon-info:before { content: "ℹ️"; }
+        .icon-tip:before { content: "💡"; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Кибербезопасность: Виды атак и методы защиты</h1>
+            <p>Индивидуальный проект по информационной безопасности</p>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Кибер<span>Защита</span></a>
+            <ul>
+                <li><a href="#attacks">Виды атак</a></li>
+                <li><a href="#protection">Методы защиты</a></li>
+                <li><a href="#statistics">Статистика</a></li>
+                <li><a href="#tips">Рекомендации</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+        <section class="intro">
+            <h2>О проекте</h2>
+            <p>Этот сайт создан в рамках индивидуального школьного проекта по теме "Кибербезопасность: виды атак и методы защиты". Цель проекта — изучить основные виды киберугроз и способы защиты от них.</p>
+            <p>В современном цифровом мире каждый пользователь интернета может стать жертвой кибератаки. Понимание основных типов угроз и методов защиты — первый шаг к обеспечению собственной безопасности в сети.</p>
+            <p>На этом сайте вы найдете информацию о 6 основных видах кибератак, методах защиты от них, статистику и практические рекомендации.</p>
+        </section>
+        <section id="statistics">
+            <h2>Статистика кибератак</h2>
+            <div class="statistics">
+                <div class="stat-card">
+                    <div class="stat-number">+15%</div>
+                    <div class="stat-text">рост кибератак в 2024 году</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">93%</div>
+                    <div class="stat-text">организаций сталкивались с фишингом</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.35 млн</div>
+                    <div class="stat-text">веб-сайтов заражаются ежегодно</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$4.35 млн</div>
+                    <div class="stat-text">средний ущерб от утечки данных</div>
+                </div>
+            </div>
+        </section>
+        <section id="attacks">
+            <h2>Основные виды кибератак</h2>
+            <p>Ниже представлены 6 наиболее распространенных видов кибератак с описанием и методами защиты.</p>
+            <div class="attack-grid">
+                <div class="attack-card">
+                    <div class="attack-header phishing">
+                        <h3><i class="icon icon-phishing"></i> Фишинг</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Мошеннические письма, сообщения или сайты, которые выдают себя за легитимные, чтобы получить конфиденциальную информацию (логины, пароли, данные карт).</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Проверяйте адрес отправителя и ссылки перед переходом</li>
+                            <li>Никогда не вводите данные на подозрительных сайтах</li>
+                            <li>Используйте двухфакторную аутентификацию</li>
+                            <li>Установите антифишинговые расширения для браузера</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header malware">
+                        <h3><i class="icon icon-malware"></i> Вредоносное ПО (Malware)</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Программы, предназначенные для нанесения ущерба системе: вирусы, трояны, шпионское ПО, черви.</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Установите и регулярно обновляйте антивирусное ПО</li>
+                            <li>Не скачивайте файлы с непроверенных источников</li>
+                            <li>Регулярно обновляйте операционную систему и программы</li>
+                            <li>Используйте брандмауэр</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header ddos">
+                        <h3><i class="icon icon-ddos"></i> DDoS-атаки</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Распределенная атака типа "отказ в обслуживании", когда на сервер направляется огромное количество запросов, чтобы перегрузить его.</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Используйте сервисы защиты от DDoS (Cloudflare, Akamai)</li>
+                            <li>Настройте ограничение запросов с одного IP-адреса</li>
+                            <li>Регулярно мониторьте трафик на аномалии</li>
+                            <li>Используйте избыточность инфраструктуры</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header social">
+                        <h3><i class="icon icon-social"></i> Социальная инженерия</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Манипулирование людьми для получения конфиденциальной информации или доступа к системам.</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Повышайте осведомленность о методах социальной инженерии</li>
+                            <li>Не разглашайте личную информацию по телефону/email без проверки</li>
+                            <li>Установите строгие политики доступа к информации</li>
+                            <li>Проводите регулярные тренинги по безопасности</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header sql">
+                        <h3><i class="icon icon-sql"></i> SQL-инъекции</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Внедрение вредоносного SQL-кода в запросы к базе данных для получения несанкционированного доступа к данным.</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Используйте параметризованные запросы (prepared statements)</li>
+                            <li>Проводите валидацию и санацию входных данных</li>
+                            <li>Ограничивайте права доступа к базе данных</li>
+                            <li>Регулярно обновляйте системы управления базами данных</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header ransomware">
+                        <h3><i class="icon icon-ransom"></i> Программы-вымогатели (Ransomware)</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p><strong>Описание:</strong> Вредоносное ПО, которое шифрует файлы жертвы и требует выкуп за их расшифровку.</p>
+                        <h4><i class="icon icon-shield"></i> Методы защиты:</h4>
+                        <ul class="protection-list">
+                            <li>Регулярно создавайте резервные копии важных данных</li>
+                            <li>Не открывайте подозрительные вложения в письмах</li>
+                            <li>Используйте современные антивирусные решения</li>
+                            <li>Ограничьте права пользователей на установку ПО</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tips">
+            <h2>Общие рекомендации по защите</h2>
+
+            <div class="tip-box">
+                <h4><i class="icon icon-tip"></i> Используйте надежные пароли</h4>
+                <p>Создавайте сложные пароли длиной не менее 12 символов с использованием букв, цифр и специальных символов. Не используйте один и тот же пароль на разных сайтах. Рекомендуется использовать менеджеры паролей.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4><i class="icon icon-tip"></i> Регулярно обновляйте ПО</h4>
+                <p>Устанавливайте обновления операционной системы, браузеров и приложений сразу после их выхода. Обновления часто содержат исправления уязвимостей безопасности.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4><i class="icon icon-tip"></i> Будьте осторожны в общественных сетях</h4>
+                <p>Не передавайте конфиденциальную информацию при подключении к публичным Wi-Fi сетям. Используйте VPN для шифрования трафика при работе в общественных местах.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4><i class="icon icon-tip"></i> Делайте резервные копии</h4>
+                <p>Регулярно создавайте резервные копии важных данных на внешних носителях или в облачных хранилищах. Это защитит вас от потери данных в случае атаки или сбоя оборудования.</p>
+            </div>
+        </section>
+        <section id="protection">
+            <h2>Ключевые методы защиты</h2>
+            <div class="attack-grid">
+                <div class="attack-card">
+                    <div class="attack-header" style="background: linear-gradient(135deg, #0d3b66, #1d6f93);">
+                        <h3><i class="icon icon-lock"></i> Шифрование данных</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p>Используйте шифрование для защиты конфиденциальной информации как при хранении, так и при передаче. Это гарантирует, что даже если данные будут перехвачены, злоумышленник не сможет их прочитать.</p>
+                    </div>
+                </div>
+
+                <div class="attack-card">
+                    <div class="attack-header" style="background: linear-gradient(135deg, #06d6a0, #05a87c);">
+                        <h3><i class="icon icon-update"></i> Регулярные обновления</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p>Своевременное обновление операционных систем, приложений и антивирусного ПО закрывает известные уязвимости, которые могут использовать злоумышленники для проникновения в систему.</p>
+                    </div>
+                </div>
+                <div class="attack-card">
+                    <div class="attack-header" style="background: linear-gradient(135deg, #9d65c9, #7b4cbb);">
+                        <h3><i class="icon icon-check"></i> Многофакторная аутентификация</h3>
+                    </div>
+                    <div class="attack-body">
+                        <p>Добавление второго фактора проверки (SMS, приложение-аутентификатор, биометрия) значительно усложняет взлом аккаунта, даже если пароль был скомпрометирован.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О проекте</h3>
+                    <p>Данный сайт создан в рамках индивидуального школьного проекта по теме "Кибербезопасность: виды атак и методы защиты".</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Полезные ресурсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.kaspersky.ru/resource-center" target="_blank">Центр знаний Касперского</a></li>
+                        <li><a href="https://www.cisa.gov/cybersecurity" target="_blank">CISA Cybersecurity</a></li>
+                        <li><a href="https://safe-surf.ru/" target="_blank">Безопасный интернет</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Индивидуальный проект "Кибербезопасность: виды атак и методы защиты". Все права защищены.</p>
+                <p>Материалы предназначены для образовательных целей.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        const observerOptions = {
+            threshold: 0.5
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active');
+                }
+            });
+        });
+        document.querySelectorAll('.attack-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+    </script>
+</body>
+</html>
